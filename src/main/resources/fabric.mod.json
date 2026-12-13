@@ -1,0 +1,16 @@
+{
+	"schemaVersion": 1,
+	"id": "chatinputtop",
+	"version": "${version}",
+	"name": "Chat Input Top",
+	"description": "Memindahkan kolom ketik chat dari bawah ke atas layar. Kolom pesan terkirim tidak diubah.",
+	"authors": ["Stev"],
+	"license": "CC0-1.0",
+	"environment": "client",
+	"mixins": ["chatinputtop.mixins.json"],
+	"depends": {
+		"fabricloader": ">=0.16.0",
+		"minecraft": "~1.21.11",
+		"java": ">=21"
+	}
+}

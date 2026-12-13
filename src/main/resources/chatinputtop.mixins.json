@@ -1,0 +1,9 @@
+{
+	"required": true,
+	"package": "com.stev.chatinputtop.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": ["ChatScreenMixin", "CommandSuggestionsMixin"],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
