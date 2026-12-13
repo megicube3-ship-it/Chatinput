@@ -2,6 +2,8 @@ name: build
 on:
   push:
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -19,3 +21,14 @@ jobs:
         with:
           name: chat-input-top
           path: build/libs/chat-input-top-*.jar
+      - name: Publish jar to jar branch
+        run: |
+          mkdir /tmp/out && cp build/libs/chat-input-top-*.jar /tmp/out/
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git checkout --orphan jar
+          git rm -rf -q .
+          cp /tmp/out/*.jar .
+          git add *.jar
+          git commit -q -m "Build jar"
+          git push -f origin jar
